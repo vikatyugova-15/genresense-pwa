@@ -17,19 +17,25 @@ export const GenreCard: FC<Props> = ({ genre }) => {
   const navigate = useNavigate();
   const { isAuthenticated } = useSelector((state: RootState) => state.auth);
 
-  const imageSrc = genre.imageUrl || "/default.jpg";
+  // ИЗМЕНЕНО: добавлен import.meta.env.BASE_URL для корректной работы на GitHub Pages
+  const defaultImage = `${import.meta.env.BASE_URL}default.jpg`;
+  const imageSrc = genre.imageUrl || defaultImage;
+  
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
     const target = e.currentTarget;
-    if (target.src !== window.location.origin + "/default.jpg") {
-      target.src = "/default.jpg";
+    // Проверка, чтобы не зациклить загрузку, если дефолтная картинка тоже не грузится
+    if (!target.src.includes(defaultImage)) {
+      target.src = defaultImage;
     }
   };
 
-  const videoSrc = genre.videoUrl || "/default.mp4";
+  const defaultVideo = `${import.meta.env.BASE_URL}default.mp4`;
+  const videoSrc = genre.videoUrl || defaultVideo;
+  
   const handleVideoError = (e: React.SyntheticEvent<HTMLVideoElement>) => {
     const target = e.currentTarget;
-    if (!target.src.includes("/default.mp4")) {
-      target.src = "/default.mp4";
+    if (!target.src.includes(defaultVideo)) {
+      target.src = defaultVideo;
     }
   };
 
@@ -40,7 +46,6 @@ export const GenreCard: FC<Props> = ({ genre }) => {
     }
   };
 
-  // ИЗМЕНЕНО: Передаем isLiked
   const handleLike = (e: React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();

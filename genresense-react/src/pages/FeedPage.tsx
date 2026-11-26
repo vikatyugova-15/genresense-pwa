@@ -34,11 +34,14 @@ export const FeedPage: FC = () => {
 
     const currentGenre = items[currentIndex];
 
-    const videoSrc = currentGenre.videoUrl || "/default.mp4";
+    // ИЗМЕНЕНО: добавлен import.meta.env.BASE_URL для корректной работы на GitHub Pages
+    const defaultVideo = `${import.meta.env.BASE_URL}default.mp4`;
+    const videoSrc = currentGenre.videoUrl || defaultVideo;
+    
     const handleVideoError = (e: React.SyntheticEvent<HTMLVideoElement>) => {
         const target = e.currentTarget;
-        if (!target.src.includes("/default.mp4")) {
-            target.src = "/default.mp4";
+        if (!target.src.includes(defaultVideo)) {
+            target.src = defaultVideo;
         }
     };
 
@@ -50,7 +53,6 @@ export const FeedPage: FC = () => {
         }
     };
 
-    // ИЗМЕНЕНО: Передаем isLiked
     const handleLike = () => {
         if (!isAuthenticated) {
             alert("Войдите, чтобы ставить лайки!");
