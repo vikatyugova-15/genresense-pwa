@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+.AppleDouble
+._*
+
+# Node.js (для frontend и proxy)
+node_modules/
+dist/
+
+# Python (для backend)
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+env/
+
+# Сертификаты прокси (ВАЖНО!)
+proxy/*.pem
+proxy/*.key
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Окружение
+.env
+.env.local

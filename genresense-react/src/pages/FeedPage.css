@@ -1,0 +1,127 @@
+/* src/pages/FeedPage.css */
+.feed-container {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 60px);
+    background-color: #000;
+    overflow: hidden;
+}
+
+.feed-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.feed-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65%;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 10%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 20px 15px 20px;
+}
+
+.feed-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+    color: #fff;
+}
+
+.feed-left {
+    flex: 1;
+    margin-right: 15px;
+    text-align: left;
+    max-width: 75%;
+}
+
+.feed-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8); /* Усилили тень */
+}
+
+.feed-desc {
+    font-size: 13px;
+    line-height: 1.4;
+    opacity: 0.9;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.feed-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pill {
+    background: rgba(234, 241, 239, 0.85);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: #1A3B6B;
+    font-weight: 600;
+}
+
+.feed-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    padding-bottom: 40px;
+}
+
+.like-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.heart-icon {
+    font-size: 32px;
+    color: transparent;
+    -webkit-text-stroke: 2px #fff;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.like-count {
+    font-size: 13px;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.next-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #1A3B6B;
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader, .empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #6B7B8D;
+}

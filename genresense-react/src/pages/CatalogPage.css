@@ -1,0 +1,73 @@
+/* src/pages/CatalogPage.css */
+.catalog-container {
+    padding: 15px;
+    padding-bottom: 70px;
+    background-color: #f8f8f8;
+    min-height: 100vh;
+}
+
+.page-title {
+    color: #1A3B6B;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Панель фильтрации: выстраиваем слайдеры и кнопку в один ряд */
+.filter-panel {
+    background-color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: row; /* В строку */
+    align-items: flex-end; /* Выравниваем по нижнему краю */
+    gap: 12px;
+}
+
+.slider-group {
+    flex: 1; /* Слайдеры занимают доступное место */
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.slider-group label {
+    font-size: 11px;
+    color: #6B7B8D;
+    font-weight: 500;
+}
+
+.slider-group input[type="range"] {
+    accent-color: #1A3B6B;
+    cursor: pointer;
+    height: 6px; /* Уменьшаем высоту трека */
+}
+
+/* Компактная кнопка лупы */
+.search-btn {
+    background-color: #1A3B6B !important;
+    border: none !important;
+    border-radius: 8px !important;
+    width: 38px;
+    height: 38px;
+    padding: 0 !important;
+    font-size: 16px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #6B7B8D;
+    margin-top: 20px;
+}
