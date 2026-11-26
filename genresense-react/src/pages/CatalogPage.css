@@ -3,7 +3,7 @@
     padding: 15px;
     padding-bottom: 70px;
     background-color: #f8f8f8;
-    min-height: 100vh;
+    min-height: calc(100dvh - 60px);
 }
 
 .page-title {
@@ -11,9 +11,10 @@
     font-size: 20px;
     font-weight: 600;
     margin-bottom: 15px;
+    text-align: left;
 }
 
-/* Панель фильтрации: выстраиваем слайдеры и кнопку в один ряд */
+/* Панель фильтрации: слайдеры и кнопка в один ряд */
 .filter-panel {
     background-color: #ffffff;
     padding: 10px 15px;
@@ -21,13 +22,15 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     margin-bottom: 20px;
     display: flex;
-    flex-direction: row; /* В строку */
-    align-items: flex-end; /* Выравниваем по нижнему краю */
+    flex-direction: row;
+    align-items: flex-end;
     gap: 12px;
+    flex-wrap: wrap; /* На 360px элементы перенесутся, если не помещаются */
 }
 
 .slider-group {
-    flex: 1; /* Слайдеры занимают доступное место */
+    flex: 1;
+    min-width: 120px; /* Не даём слайдерам схлопнуться на маленьком экране */
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -42,10 +45,10 @@
 .slider-group input[type="range"] {
     accent-color: #1A3B6B;
     cursor: pointer;
-    height: 6px; /* Уменьшаем высоту трека */
+    height: 6px;
 }
 
-/* Компактная кнопка лупы */
+/* Компактная кнопка-лупа */
 .search-btn {
     background-color: #1A3B6B !important;
     border: none !important;
@@ -57,12 +60,26 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 
 .catalog-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr; /* Мобильный: 2 колонки */
     gap: 12px;
+}
+
+/* Десктоп: расширяем сетку — это и есть «адаптивность» для 3 страниц */
+@media (min-width: 768px) {
+    .catalog-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .catalog-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 .no-results {

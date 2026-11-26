@@ -1,17 +1,15 @@
 // src/modules/mock.ts
 
-// Получаем базовый путь из переменных окружения Vite.
-// Локально это будет '/', а на GitHub Pages — '/genresense-pwa/'
 const BASE_URL = import.meta.env.BASE_URL;
 
 export interface Genre {
   id: number;
   title: string;
   description: string;
-  imageUrl: string; 
-  videoUrl?: string; 
+  imageUrl: string;
+  videoUrl?: string;
   frequency: number;
-  avgLength: number; // <-- Оставлено по ТЗ (вместо confidence)
+  avgLength: number;
   likes: number;
   isMine?: boolean;
   isLiked?: boolean;
@@ -22,8 +20,8 @@ export const mockGenres: Genre[] = [
     id: 1,
     title: "Хроника",
     description: "Документальное повествование о реальных событиях в хронологическом порядке. Обычно включает даты, имена и факты.",
-    imageUrl: `${BASE_URL}hronica.jpg`, 
-    videoUrl: `${BASE_URL}default.mp4`, // Явное указание дефолтного видео для корректного рендера
+    imageUrl: `${BASE_URL}hronica.jpg`,
+    videoUrl: `${BASE_URL}default.mp4`,
     frequency: 0.72,
     avgLength: 1500,
     likes: 124,
@@ -39,8 +37,8 @@ export const mockGenres: Genre[] = [
     frequency: 0.65,
     avgLength: 3200,
     likes: 56,
-    isMine: true, // Для теста кнопки удаления
-    isLiked: true
+    isMine: true,
+    isLiked: false
   },
   {
     id: 3,
@@ -68,14 +66,12 @@ export const mockGenres: Genre[] = [
   }
 ];
 
-// Эмуляция запроса для Ленты
 export const getGenresFeed = async (): Promise<Genre[]> => {
   return new Promise((resolve) => {
-    setTimeout(() => resolve(mockGenres), 300); 
+    setTimeout(() => resolve(mockGenres), 300);
   });
 };
 
-// Эмуляция запроса для Каталога (Плитки)
 export const getGenresCatalog = async (): Promise<Genre[]> => {
   return new Promise((resolve) => {
     setTimeout(() => resolve(mockGenres), 300);

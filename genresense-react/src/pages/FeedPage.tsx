@@ -1,4 +1,3 @@
-// src/pages/FeedPage.tsx
 import { FC, useEffect, useState } from "react";
 import { Spinner } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,7 +10,7 @@ export const FeedPage: FC = () => {
     const dispatch = useDispatch<AppDispatch>();
     const { items, loading } = useSelector((state: RootState) => state.genres);
     const { isAuthenticated } = useSelector((state: RootState) => state.auth);
-    
+
     const [searchParams] = useSearchParams();
     const idParam = searchParams.get("id");
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -34,10 +33,9 @@ export const FeedPage: FC = () => {
 
     const currentGenre = items[currentIndex];
 
-    // ИЗМЕНЕНО: добавлен import.meta.env.BASE_URL для корректной работы на GitHub Pages
     const defaultVideo = `${import.meta.env.BASE_URL}default.mp4`;
     const videoSrc = currentGenre.videoUrl || defaultVideo;
-    
+
     const handleVideoError = (e: React.SyntheticEvent<HTMLVideoElement>) => {
         const target = e.currentTarget;
         if (!target.src.includes(defaultVideo)) {
@@ -61,18 +59,20 @@ export const FeedPage: FC = () => {
         dispatch(addLike({ id: currentGenre.id, isLiked: !!currentGenre.isLiked }));
     };
 
+    const liked = isAuthenticated && !!currentGenre.isLiked;
+
     return (
         <div className="feed-container">
-            <video 
-                className="feed-video" 
-                src={videoSrc} 
+            <video
+                className="feed-video"
+                src={videoSrc}
                 onError={handleVideoError}
-                autoPlay 
-                loop 
-                muted 
-                playsInline 
+                autoPlay
+                loop
+                muted
+                playsInline
             />
-            
+
             <div className="feed-overlay">
                 <div className="feed-content">
                     <div className="feed-left">
@@ -86,8 +86,8 @@ export const FeedPage: FC = () => {
 
                     <div className="feed-right">
                         <div className="like-wrapper" onClick={handleLike} style={{ cursor: 'pointer' }}>
-                            <span className="heart-icon" style={{ color: currentGenre.isLiked ? 'red' : 'white' }}>
-                                {currentGenre.isLiked ? '♥' : '♡'}
+                            <span className="heart-icon" style={{ color: liked ? 'red' : 'white' }}>
+                                {liked ? '♥' : '♡'}
                             </span>
                             <span className="like-count">{currentGenre.likes}</span>
                         </div>

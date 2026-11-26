@@ -4,7 +4,7 @@
     border: none !important;
     border-radius: 12px !important;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
-    background-color: #fff2e1 !important; /* Персиковый фон карточки (из вашей палитры) */
+    background-color: #fff2e1 !important; /* Персиковый фон карточки (из палитры ТЗ) */
     overflow: hidden;
     height: 100%; /* Чтобы карточки в сетке были одной высоты */
     display: flex;
@@ -12,8 +12,10 @@
 }
 
 .genre-card-image {
+    width: 100%;
     height: 120px;
     object-fit: cover;
+    display: block;
 }
 
 .genre-card-body {
@@ -21,6 +23,7 @@
     display: flex;
     flex-direction: column;
     flex: 1;
+    text-align: left; /* Важно: после удаления text-align:center из #root */
 }
 
 .genre-card-title {
@@ -33,7 +36,6 @@
 .genre-card-desc {
     font-size: 11px !important;
     color: #6B7B8D !important;
-    /* Обрезаем текст до 2 строк */
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -56,7 +58,7 @@
 }
 
 .genre-likes {
-    background-color: #ffffff; /* Белая подложка на персиковом фоне */
+    background-color: #ffffff;
     padding: 2px 8px;
     border-radius: 20px;
     color: #1A1A1A;
