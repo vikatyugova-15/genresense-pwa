@@ -1,9 +1,9 @@
-/* src/pages/CatalogPage.css */
 .catalog-container {
     padding: 15px;
     padding-bottom: 70px;
     background-color: #f8f8f8;
     min-height: calc(100dvh - 60px);
+    width: 100%;
 }
 
 .page-title {
@@ -14,7 +14,6 @@
     text-align: left;
 }
 
-/* Панель фильтрации: слайдеры и кнопка в один ряд */
 .filter-panel {
     background-color: #ffffff;
     padding: 10px 15px;
@@ -25,12 +24,12 @@
     flex-direction: row;
     align-items: flex-end;
     gap: 12px;
-    flex-wrap: wrap; /* На 360px элементы перенесутся, если не помещаются */
+    flex-wrap: wrap;
 }
 
 .slider-group {
-    flex: 1;
-    min-width: 120px; /* Не даём слайдерам схлопнуться на маленьком экране */
+    flex: 1 1 120px;
+    min-width: 120px;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -48,7 +47,6 @@
     height: 6px;
 }
 
-/* Компактная кнопка-лупа */
 .search-btn {
     background-color: #1A3B6B !important;
     border: none !important;
@@ -63,22 +61,17 @@
     flex-shrink: 0;
 }
 
+/* МОБИЛЬНЫЙ: 2 колонки как в макете 390px */
 .catalog-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr; /* Мобильный: 2 колонки */
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
 }
 
-/* Десктоп: расширяем сетку — это и есть «адаптивность» для 3 страниц */
+/* ДЕСКТОП: auto-fill сам подберёт 3–4 колонки, карточка не сожмётся ниже 220px */
 @media (min-width: 768px) {
     .catalog-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (min-width: 1024px) {
-    .catalog-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     }
 }
 

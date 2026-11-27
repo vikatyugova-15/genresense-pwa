@@ -1,67 +1,37 @@
-/* src/components/GenreCard.css */
-
 .genre-card {
-    border: none !important;
-    border-radius: 12px !important;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
-    background-color: #fff2e1 !important; /* Персиковый фон карточки (из палитры ТЗ) */
-    overflow: hidden;
-    height: 100%; /* Чтобы карточки в сетке были одной высоты */
-    display: flex;
-    flex-direction: column;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
+  background-color: #fff2e1 !important;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* критично для grid: иначе контент вылезает */
 }
 
-.genre-card-image {
-    width: 100%;
-    height: 120px;
-    object-fit: cover;
-    display: block;
-}
+.genre-card-image { width: 100%; height: 120px; object-fit: cover; display: block; }
 
 .genre-card-body {
-    padding: 10px !important;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    text-align: left; /* Важно: после удаления text-align:center из #root */
+  padding: 10px !important;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: left;
+  min-width: 0;
 }
 
 .genre-card-title {
-    font-size: 15px !important;
-    font-weight: 600 !important;
-    color: #1A1A1A !important;
-    margin-bottom: 4px !important;
+  font-size: 15px !important; font-weight: 600 !important; color: #1A1A1A !important; margin-bottom: 4px !important;
+  overflow-wrap: break-word; /* перенос длинных слов по слогам, а не по буквам */
 }
 
 .genre-card-desc {
-    font-size: 11px !important;
-    color: #6B7B8D !important;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    margin-bottom: 8px !important;
-    flex: 1; /* Прижимает футер к низу */
+  font-size: 11px !important; color: #6B7B8D !important;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  margin-bottom: 8px !important; flex: 1;
 }
 
-.genre-card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: auto;
-}
-
-.genre-freq {
-    font-size: 10px;
-    color: #1A3B6B;
-    font-weight: 500;
-}
-
-.genre-likes {
-    background-color: #ffffff;
-    padding: 2px 8px;
-    border-radius: 20px;
-    color: #1A1A1A;
-    font-size: 9px;
-    font-weight: 500;
-}
+.genre-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; gap: 6px; flex-wrap: wrap; }
+.genre-freq { font-size: 10px; color: #1A3B6B; font-weight: 500; }
+.genre-likes { background-color: #ffffff; padding: 2px 8px; border-radius: 20px; color: #1A1A1A; font-size: 9px; font-weight: 500; }
