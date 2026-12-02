@@ -50,30 +50,49 @@ async def _to_genre_out(db: AsyncSession, genre: Genre, user_id: Optional[int]) 
     summary="Список жанров",
     description=(
         "Возвращает опубликованные жанры с фильтром по частоте лексических маркеров. "
-        "Доступно без авторизации. Для гостя поля is_liked и is_mine — false."
+        "Доступно без авторизации. Для гостя поля is_liked и is_mine — false. "
+        "Поддерживает пагинацию через параметры page и limit."
     ),
 )
 async def list_genres(
     min_freq: Optional[float] = Query(None),
     max_freq: Optional[float] = Query(None),
+    page: int = Query(1, ge=1, description="Номер страницы (начиная с 1)"),
+    limit: Optional[int] = Query(None, ge=1, le=100, description="Количество записей на странице"),
     db: AsyncSession = Depends(get_db),
     current_user_id: Optional[int] = Depends(get_current_user_optional),
 ):
-    stmt = select(Genre).where(Genre.status == "published")
-
+    # Базовый фильтр — только опубликованные
+    base_where = [Genre.status == "published"]
     if min_freq is not None:
-        stmt = stmt.where(Genre.frequency >= min_freq)
+        base_where.append(Genre.frequency >= min_freq)
     if max_freq is not None:
-        stmt = stmt.where(Genre.frequency <= max_freq)
+        base_where.append(Genre.frequency <= max_freq)
 
-    stmt = stmt.order_by(Genre.id)
+    # Считаем общее количество записей, подходящих под фильтр
+    count_stmt = select(func.count(Genre.id)).where(*base_where)
+    count_result = await db.execute(count_stmt)
+    total = count_result.scalar() or 0
+
+    # Основной запрос с фильтрами и сортировкой
+    stmt = select(Genre).where(*base_where).order_by(Genre.id)
+
+    # Применяем пагинацию только если limit задан
+    if limit is not None:
+        offset = (page - 1) * limit
+        stmt = stmt.offset(offset).limit(limit)
 
     result = await db.execute(stmt)
     genres = result.scalars().all()
 
     items = [await _to_genre_out(db, g, current_user_id) for g in genres]
 
-    return GenreListOut(items=items, total=len(items))
+    return GenreListOut(
+        items=items,
+        total=total,
+        page=page if limit is not None else None,
+        limit=limit,
+    )
 
 
 @router.get(

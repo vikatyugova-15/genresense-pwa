@@ -22,8 +22,16 @@ class GenreOut(BaseModel):
 
 
 class GenreListOut(BaseModel):
+    """
+    Ответ списка жанров.
+    - items: список жанров текущей страницы
+    - total: общее количество жанров, подходящих под фильтр (не зависит от page/limit)
+    - page, limit: параметры пагинации (None если пагинация не применялась)
+    """
     items: list[GenreOut]
     total: int
+    page: Optional[int] = None
+    limit: Optional[int] = None
 
 
 class GenreCreate(BaseModel):
